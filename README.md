@@ -1,38 +1,41 @@
 # dw-front
 
-vue3 + typescript
+Web frontend for DrainWalk: landing page, pricing, FAQ, legal documents, user profile and subscription purchase. The API is [spasster/dw-backend](https://github.com/spasster/dw-backend).
 
-tailwind css for UI
+## Features
 
-pinia store for state management
+- Landing page with feature sections (Combat, Visuals, Movement), reviews slider and FAQ.
+- Registration and login popups, JWT stored on the client, automatic token refresh on a 401 response.
+- Profile page (`/profiles/:username`): account data, HWID, launches and playtime, key activation, password change, referral block.
+- Pricing: plans for a month (199 ₽), three months (299 ₽) and a year (499 ₽), purchase popup.
+- Documents pages: privacy policy, rules of use, terms of service.
+- Interface translations with vue-i18n.
 
-github actions for fast docker deploy 
-## next - default vite text ------->
+## Tech stack
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Vue 3, TypeScript, Vite, Pinia, Vue Router, Tailwind CSS, Axios, vue-i18n, Docker with Nginx, GitHub Actions.
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
+## Getting started
 
 ```sh
 npm install
+npm run dev          # dev server, API at http://127.0.0.1:8000/api/v1/
+npm run build        # type check (vue-tsc) and production build
+npm run preview
 ```
 
-### Compile and Hot-Reload for Development
+The API base URL is set by `VITE_APP_API_URL` in `.env.development` and `.env.production`. Run [dw-backend](https://github.com/spasster/dw-backend) locally for the development setup.
 
-```sh
-npm run dev
+The `Dockerfile` builds the app with Node and serves `dist` with Nginx (`nginx.conf` falls back to `index.html` for client-side routes). The workflow `.github/workflows/docker-image.yml` builds the image and pushes it to Docker Hub on every push and pull request to `main`.
+
+## Project structure
+
 ```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
+src/
+  components/   Navbar, Title, Adventages, Buy, Faq, Profile, Reviews, AuthPopups, Docs
+  views/        MainView, ProfileView, FaqView, DocumentView
+  stores/       Pinia stores (UserStore, SubStore)
+  services/     ApiService (Axios client), AuthService
+  router/       routes
+  i18n.ts       translations
 ```
